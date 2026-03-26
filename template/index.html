@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Calculator</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg', v=static_version) }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=static_version) }}">
+</head>
+<body>
+    <div class="bg-blur blur-a"></div>
+    <div class="bg-blur blur-b"></div>
+    <div class="bg-pattern"></div>
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+
+    <main class="page-shell">
+        <section class="hero-panel reveal">
+            <div class="hero-copy">
+                <p class="eyebrow">Attendance Calculator Website</p>
+                <h1>Track your attendance before shortage becomes a problem.</h1>
+                <p class="lead">Use this standalone calculator to check your attendance, recovery path, safe skip limit, and future projections instantly.</p>
+                <div class="hero-pills">
+                    <span>No server needed</span>
+                    <span>Recovery planning</span>
+                    <span>Smart projections</span>
+                    <span>Mobile friendly</span>
+                </div>
+                <div class="hero-actions">
+                    <button type="button" class="ghost-button pulse-button" data-jump-target="attendance-form">Start Calculating</button>
+                    <button type="button" class="ghost-button" data-jump-target="feedback-form">Share Feedback</button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-stat floating-card">
+                    <p>Default Target</p>
+                    <strong id="hero-target">75%</strong>
+                    <small>Adjust it to match your college rule.</small>
+                </div>
+                <div class="mini-dashboard">
+                    <div class="mini-ring">
+                        <div class="mini-ring-core">
+                            <span>Goal</span>
+                            <strong>On Track</strong>
+                        </div>
+                    </div>
+                    <div class="mini-stats">
+                        <article class="floating-card delay-one">
+                            <span>Focus</span>
+                            <strong>Recover faster</strong>
+                        </article>
+                        <article class="floating-card delay-two">
+                            <span>Tip</span>
+                            <strong>Track subjects separately</strong>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-grid stagger-group">
+            <section class="calculator-card reveal stagger-item">
+                <div class="section-heading">
+                    <p class="eyebrow dark">Calculator</p>
+                    <h2>Plan your attendance</h2>
+                    <p>Enter your values and get instant results right on the page.</p>
+                </div>
+
+                <div class="message error" id="error-box" hidden></div>
+
+                <form class="attendance-form" data-loading-form id="attendance-form">
+                    <section class="subject-section">
+                        <div class="subject-heading">
+                            <h3>Subject Breakdown</h3>
+                            <p>Add `PST`, `GRE`, and `Health` to auto-fill the combined totals below.</p>
+                        </div>
+                        <div class="subject-grid">
+                            <div class="subject-row">
+                                <strong>PST</strong>
+                                <input type="number" min="0" name="pst_total" placeholder="Total">
+                                <input type="number" min="0" name="pst_attended" placeholder="Attended">
+                            </div>
+                            <div class="subject-row">
+                                <strong>GRE</strong>
+                                <input type="number" min="0" name="gre_total" placeholder="Total">
+                                <input type="number" min="0" name="gre_attended" placeholder="Attended">
+                            </div>
+                            <div class="subject-row">
+                                <strong>Health</strong>
+                                <input type="number" min="0" name="health_total" placeholder="Total">
+                                <input type="number" min="0" name="health_attended" placeholder="Attended">
+                            </div>
+                        </div>
+                    </section>
+
+                    <label>
+                        Total Classes
+                        <input type="number" min="1" name="total_classes" placeholder="e.g. 120" required>
+                    </label>
+
+                    <label>
+                        Attended Classes
+                        <input type="number" min="0" name="attended_classes" placeholder="e.g. 92" required>
+                    </label>
+
+                    <label>
+                        Target Percentage
+                        <input type="number" min="1" max="99.99" step="0.01" name="target_percentage" value="75" placeholder="e.g. 75" required>
+                    </label>
+
+                    <button type="submit" class="submit-button" data-submit-button>
+                        <span class="button-spinner" aria-hidden="true"></span>
+                        <span class="button-label">Calculate Attendance</span>
+                        <span class="button-loading-label">Calculating...</span>
+                    </button>
+                </form>
+            </section>
+
+            <aside class="tips-card reveal stagger-item">
+                <div class="section-heading">
+                    <p class="eyebrow dark">How It Helps</p>
+                    <h2>Quick student guide</h2>
+                </div>
+                <ul class="tips-list">
+                    <li>Check your live attendance percentage in one click.</li>
+                    <li>See how many classes you must attend to hit your target.</li>
+                    <li>Find how many classes you can still miss safely.</li>
+                    <li>Preview what happens if you attend or miss the very next class.</li>
+                    <li>Compare recovery effort for common goals like 75%, 80%, 85%, and 90%.</li>
+                </ul>
+            </aside>
+        </section>
+
+        <section class="showcase-grid reveal stagger-group">
+            <article class="showcase-card glass-card stagger-item">
+                <div class="showcase-graphic bars-graphic">
+                    <span style="height: 44%"></span>
+                    <span style="height: 66%"></span>
+                    <span style="height: 82%"></span>
+                    <span style="height: 58%"></span>
+                    <span style="height: 92%"></span>
+                </div>
+                <div>
+                    <p class="eyebrow dark">Visual Insight</p>
+                    <h3>See progress like a dashboard</h3>
+                    <p>The design now gives your attendance data a more alive, tracker-style feel.</p>
+                </div>
+            </article>
+            <article class="showcase-card glass-card stagger-item">
+                <div class="showcase-graphic radar-graphic">
+                    <div class="radar-ring ring-one"></div>
+                    <div class="radar-ring ring-two"></div>
+                    <div class="radar-ring ring-three"></div>
+                    <div class="radar-sweep"></div>
+                </div>
+                <div>
+                    <p class="eyebrow dark">Motion Layer</p>
+                    <h3>More movement, still lightweight</h3>
+                    <p>Animations stay subtle enough for daily use but give the page much more energy.</p>
+                </div>
+            </article>
+            <article class="showcase-card glass-card stagger-item">
+                <div class="showcase-graphic badge-cloud">
+                    <span>Fast</span>
+                    <span>Bright</span>
+                    <span>Clear</span>
+                    <span>Useful</span>
+                </div>
+                <div>
+                    <p class="eyebrow dark">Student Focus</p>
+                    <h3>Made to feel encouraging</h3>
+                    <p>The interface now leans more toward motivation and fast feedback, not just raw numbers.</p>
+                </div>
+            </article>
+        </section>
+
+        <section class="results-shell reveal" id="results-shell" hidden>
+            <section class="status-banner" id="status-banner">
+                <div>
+                    <p class="eyebrow dark">Status</p>
+                    <h2 id="summary-text"></h2>
+                    <p id="action-text"></p>
+                    <p class="status-note" id="status-note"></p>
+                </div>
+                <div class="status-score">
+                    <span>Current</span>
+                    <strong id="current-score" data-count-up></strong>
+                </div>
+            </section>
+
+            <section class="metric-grid">
+                <article class="metric-card">
+                    <p>Current Attendance</p>
+                    <h3 id="metric-current" data-count-up></h3>
+                </article>
+                <article class="metric-card">
+                    <p>Classes Missed</p>
+                    <h3 id="metric-missed" data-count-up></h3>
+                </article>
+                <article class="metric-card">
+                    <p>Classes Needed</p>
+                    <h3 id="metric-needed" data-count-up></h3>
+                </article>
+                <article class="metric-card">
+                    <p>Can Still Miss</p>
+                    <h3 id="metric-safe-miss" data-count-up></h3>
+                </article>
+            </section>
+
+            <section class="insight-grid">
+                <article class="insight-card">
+                    <h3>Next class impact</h3>
+                    <div class="mini-grid">
+                        <div>
+                            <span>If you attend</span>
+                            <strong id="next-attend"></strong>
+                        </div>
+                        <div>
+                            <span>If you miss</span>
+                            <strong id="next-miss"></strong>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="insight-card">
+                    <h3>Target comparison</h3>
+                    <div class="progress-meta">
+                        <span id="target-label"></span>
+                        <span id="gap-label"></span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </article>
+            </section>
+
+            <section class="projection-card">
+                <div class="section-heading compact">
+                    <p class="eyebrow dark">Subjects</p>
+                    <h2>PST, GRE, and Health overview</h2>
+                </div>
+                <div class="projection-grid" id="subject-grid-results"></div>
+            </section>
+
+            <section class="projection-card">
+                <div class="section-heading compact">
+                    <p class="eyebrow dark">Projection</p>
+                    <h2>What happens in the next few classes?</h2>
+                </div>
+                <div class="projection-grid" id="projection-grid"></div>
+            </section>
+
+            <section class="projection-card">
+                <div class="section-heading compact">
+                    <p class="eyebrow dark">Milestones</p>
+                    <h2>How many classes to reach common targets?</h2>
+                </div>
+                <div class="projection-grid milestone-grid" id="milestone-grid"></div>
+            </section>
+        </section>
+
+        <section class="content-grid feedback-layout">
+            <section class="projection-card reveal">
+                <div class="section-heading">
+                    <p class="eyebrow dark">Feedback</p>
+                    <h2>Tell us how this calculator feels</h2>
+                    <p>Rate the experience, share a quick note, and keep the latest response saved on this device.</p>
+                </div>
+                <form class="feedback-form" id="feedback-form">
+                    <label>
+                        Your Name
+                        <input type="text" name="user_name" placeholder="e.g. Anirudh">
+                    </label>
+                    <label>
+                        Feedback Type
+                        <div class="choice-row category-row">
+                            <label class="choice-chip">
+                                <input type="radio" name="feedback_type" value="Design" checked>
+                                <span>Design</span>
+                            </label>
+                            <label class="choice-chip">
+                                <input type="radio" name="feedback_type" value="Features">
+                                <span>Features</span>
+                            </label>
+                            <label class="choice-chip">
+                                <input type="radio" name="feedback_type" value="Speed">
+                                <span>Speed</span>
+                            </label>
+                            <label class="choice-chip">
+                                <input type="radio" name="feedback_type" value="Bug">
+                                <span>Bug</span>
+                            </label>
+                        </div>
+                    </label>
+                    <label>
+                        Rating
+                        <div class="rating-row" role="radiogroup" aria-label="Feedback rating">
+                            <label class="rating-chip">
+                                <input type="radio" name="rating" value="1">
+                                <span>1</span>
+                            </label>
+                            <label class="rating-chip">
+                                <input type="radio" name="rating" value="2">
+                                <span>2</span>
+                            </label>
+                            <label class="rating-chip">
+                                <input type="radio" name="rating" value="3">
+                                <span>3</span>
+                            </label>
+                            <label class="rating-chip">
+                                <input type="radio" name="rating" value="4">
+                                <span>4</span>
+                            </label>
+                            <label class="rating-chip">
+                                <input type="radio" name="rating" value="5" checked>
+                                <span>5</span>
+                            </label>
+                        </div>
+                    </label>
+                    <label>
+                        Overall Mood
+                        <div class="choice-row mood-row">
+                            <label class="choice-chip emoji-chip">
+                                <input type="radio" name="mood" value="Excited" checked>
+                                <span>Excited</span>
+                            </label>
+                            <label class="choice-chip emoji-chip">
+                                <input type="radio" name="mood" value="Happy">
+                                <span>Happy</span>
+                            </label>
+                            <label class="choice-chip emoji-chip">
+                                <input type="radio" name="mood" value="Neutral">
+                                <span>Neutral</span>
+                            </label>
+                            <label class="choice-chip emoji-chip">
+                                <input type="radio" name="mood" value="Needs Work">
+                                <span>Needs Work</span>
+                            </label>
+                        </div>
+                    </label>
+                    <label>
+                        Would you recommend it?
+                        <div class="choice-row recommend-row">
+                            <label class="choice-chip">
+                                <input type="radio" name="recommend" value="Yes" checked>
+                                <span>Yes</span>
+                            </label>
+                            <label class="choice-chip">
+                                <input type="radio" name="recommend" value="Maybe">
+                                <span>Maybe</span>
+                            </label>
+                            <label class="choice-chip">
+                                <input type="radio" name="recommend" value="No">
+                                <span>No</span>
+                            </label>
+                        </div>
+                    </label>
+                    <label>
+                        Message
+                        <textarea name="message" rows="4" placeholder="What would make this calculator even better?"></textarea>
+                    </label>
+                    <button type="submit" class="submit-button motion-button">Send Feedback</button>
+                </form>
+                <div class="message success" id="feedback-success" hidden></div>
+            </section>
+
+            <aside class="tips-card reveal feedback-side">
+                <div class="section-heading">
+                    <p class="eyebrow dark">Latest Note</p>
+                    <h2>Your saved feedback</h2>
+                    <p>The latest feedback stays in this browser so you can check it later.</p>
+                </div>
+                <div class="feedback-preview" id="feedback-preview">
+                    <p>No feedback saved yet.</p>
+                </div>
+                <div class="feedback-badges" id="feedback-badges">
+                    <span>Design Friendly</span>
+                    <span>Offline Ready</span>
+                    <span>Student Built Feel</span>
+                </div>
+            </aside>
+        </section>
+    </main>
+
+        <script>
+        const attendanceForm = document.querySelector("[data-loading-form]");
+
+        function updateCombinedTotals() {
+            if (!attendanceForm) {
+                return;
+            }
+
+            const pairs = [
+                ["pst_total", "pst_attended"],
+                ["gre_total", "gre_attended"],
+                ["health_total", "health_attended"],
+            ];
+
+            let totalClasses = 0;
+            let attendedClasses = 0;
+            let hasSubjectValue = false;
+
+            pairs.forEach(([totalName, attendedName]) => {
+                const totalValue = Number(attendanceForm.querySelector(`[name="${totalName}"]`)?.value || 0);
+                const attendedValue = Number(attendanceForm.querySelector(`[name="${attendedName}"]`)?.value || 0);
+
+                if (totalValue || attendedValue) {
+                    hasSubjectValue = true;
+                }
+
+                totalClasses += totalValue;
+                attendedClasses += attendedValue;
+            });
+
+            if (hasSubjectValue) {
+                attendanceForm.querySelector('[name="total_classes"]').value = totalClasses || "";
+                attendanceForm.querySelector('[name="attended_classes"]').value = attendedClasses || "";
+            }
+        }
+
+        if (attendanceForm) {
+            attendanceForm.querySelectorAll(".subject-row input").forEach((input) => {
+                input.addEventListener("input", updateCombinedTotals);
+            });
+
+            attendanceForm.addEventListener("submit", () => {
+                attendanceForm.classList.add("is-loading");
+
+                const submitButton = attendanceForm.querySelector("[data-submit-button]");
+                if (submitButton) {
+                    submitButton.disabled = true;
+                    submitButton.setAttribute("aria-busy", "true");
+                }
+
+                attendanceForm.querySelectorAll("input").forEach((input) => {
+                    input.readOnly = true;
+                });
+            });
+        }
+    </script>
+    <script src="{{ url_for('static', filename='app.js', v=static_version) }}"></script>
+</body>
+</html>
+
+
